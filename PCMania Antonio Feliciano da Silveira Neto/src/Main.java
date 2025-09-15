@@ -21,7 +21,6 @@ public class Main {
         MemoriaUSB memoria1 = new MemoriaUSB("Pen-drive de 16Gb", 16);
         Computador promo1 = new Computador("Apple",2122, so1, listahardware1);
         promo1.addMemoriaUSB(memoria1);
-        //promo1.mostraPCConfigs();
 
         HardwareBasico listahardware2[] = {
                 new HardwareBasico("Pentium Core i5", 3370),
@@ -32,7 +31,6 @@ public class Main {
         MemoriaUSB memoria2 = new MemoriaUSB("Pend-drive de 32Gb", 32);
         Computador promo2 = new Computador("Samsung",3356, so2, listahardware2);//2122+1234 = 3356
         promo2.addMemoriaUSB(memoria2);
-        //promo2.mostraPCConfigs();
 
         HardwareBasico listahardware3[] = {
                 new HardwareBasico("Pentium Core i7", 4500),
@@ -43,7 +41,6 @@ public class Main {
         MemoriaUSB memoria3 = new MemoriaUSB("Hd externo de 1Tb",1000);
         Computador promo3 = new Computador("Dell",7800, so3, listahardware3);//2122+5678=7800
         promo3.addMemoriaUSB(memoria3);
-        //promo3.mostraPCConfigs();
 
 
         //Cadastra o cliente
@@ -55,8 +52,8 @@ public class Main {
         int qtdComprada = 0;
         int opcao = -1;
 
-        System.out.println("\nDigite quais promoções deseja comprar (0 para finalizar):");
-        while (opcao != 0 && qtdComprada < carrinho.length) {
+        while (opcao != 0) {
+            System.out.println("\nDigite quais promoções deseja comprar (0 para finalizar):");
             System.out.println("\n1 - Promoção 1:");
             promo1.mostraPCConfigs();
             System.out.println("2 - Promoção 2:");
@@ -82,7 +79,13 @@ public class Main {
                     System.out.println("Promoção 3 adicionada.");
                     break;
                 case 0:
-                    break;
+                    if(qtdComprada >= 2){
+                        break;
+                    } else{
+                        System.out.println("Você deve comprar no minimo 2 computadores!");
+                        opcao = 1;
+                        continue;
+                    }
                 default:
                     System.out.println("Opção inválida.");
             }
@@ -93,6 +96,6 @@ public class Main {
 
         float total = cliente.calculaTotalCompra();
         System.out.println("\nTotal da Compra: R$ " + total);
-        
+
     }
 }
